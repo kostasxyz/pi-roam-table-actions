@@ -1,0 +1,178 @@
+/* Only the table's own viewport. Sticky in the inline direction keeps the actions
+   visible on wide tables; a short strip above the headings keeps them readable. */
+[data-transcript-markdown] div:has(> .rail) {
+	display: flex;
+	flex-direction: column;
+	margin-block-start: 0;
+	mask-image: none;
+}
+.rail {
+	position: sticky;
+	inset-inline-start: 0;
+	order: -1;
+	align-self: stretch;
+	display: flex;
+	justify-content: flex-end;
+	direction: ltr;
+	padding: 2px 3px;
+	margin-bottom: -6px;
+	z-index: 1;
+	user-select: none;
+}
+.buttons,
+.header {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	color: var(--semantic-color-text-secondary);
+	background: var(--semantic-color-background-surface, Canvas);
+}
+.buttons {
+	padding: 2px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 10px;
+	box-shadow: 0 2px 6px #0001;
+	opacity: 0;
+	transition: opacity 120ms ease;
+}
+.buttons button,
+.header button {
+	width: 28px;
+	height: 28px;
+	border-radius: 7px;
+	flex: none;
+}
+.buttons svg,
+.header svg {
+	width: 18px;
+	height: 18px;
+}
+div:hover > .rail .buttons,
+.rail:focus-within .buttons,
+.buttons:has([aria-expanded="true"]) {
+	opacity: 1;
+}
+@media (hover: none), (pointer: coarse) {
+	.buttons {
+		opacity: 1;
+	}
+	.buttons button,
+	.header button {
+		width: 38px;
+		height: 38px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.buttons {
+		transition: none;
+	}
+}
+@media print {
+	.rail {
+		display: none;
+	}
+}
+.dialog {
+	overflow: visible;
+	margin: auto;
+	padding: 0;
+	max-width: none;
+	max-height: none;
+	width: min(94vw, 1500px);
+	border: 0;
+	border-radius: 16px;
+	color: var(--semantic-color-text-primary, CanvasText);
+	background: var(--semantic-color-background-canvas, Canvas);
+	box-shadow: 0 24px 90px #0004;
+	font: var(--semantic-typography-primary);
+}
+.dialog::backdrop {
+	background: rgb(9 13 23 / 48%);
+	backdrop-filter: blur(3px);
+}
+.panel {
+	border-radius: inherit;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	max-height: 90dvh;
+}
+.header {
+	padding: 12px 14px 12px 20px;
+	border-bottom: 1px solid var(--semantic-color-border-secondary);
+}
+.header strong {
+	color: var(--semantic-color-text-primary);
+	margin-right: 10px;
+	white-space: nowrap;
+}
+.header > span {
+	font-size: 13px;
+	margin-right: auto;
+}
+.viewport {
+	overflow: auto;
+	overscroll-behavior: contain;
+	user-select: text;
+	-webkit-user-select: text;
+}
+.viewport table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.viewport table :is(th, td) {
+	padding: 12px 20px;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+	min-width: 9ch;
+	border-bottom: 1px solid var(--semantic-color-border-secondary);
+}
+.viewport table th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--semantic-color-background-surface, Canvas);
+}
+.viewport table tbody tr:nth-child(even) {
+	background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.viewport table tbody tr:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+@media (max-width: 480px) {
+	.header > span {
+		display: none;
+	}
+	.header strong {
+		margin-right: auto;
+	}
+	.viewport table :is(th, td) {
+		padding: 10px 12px;
+	}
+}
+
+.buttons .copy,
+.header .copy {
+	width: 44px;
+	gap: 2px;
+}
+.copy svg.chevron {
+	width: 10px;
+	height: 10px;
+}
+.positioner {
+	z-index: 1000;
+}
+.menu {
+	min-width: 196px;
+	max-height: var(--available-height);
+	overflow-y: auto;
+}
+.menuLabel {
+	display: block;
+	padding: 6px 10px 4px;
+	color: var(--semantic-color-text-secondary);
+	font-size: 12px;
+	font-weight: 600;
+}

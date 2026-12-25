@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "skapator.tables",
+	"version": "0.2.0",
+	"title": "Table actions",
+	"description": "Copy, expand, or export individual Markdown tables from Pi Roam chat replies."
+}
